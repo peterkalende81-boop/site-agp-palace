@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGP Palace – Residencial de Excelência · Kuito, Bié</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0A1628;--navy2:#0F1E38;--navy3:#162440;
+  --gold:#C9A84C;--gold-l:#E8C96B;--gold-d:#9A7C2E;
+  --cream:#F8F5EE;--text:#1A1A2E;--muted:#6B7280;--white:#fff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Raleway',sans-serif;color:var(--text);background:var(--cream)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,22,40,0.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,168,76,0.2)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 5%;display:flex;justify-content:space-between;align-items:center;height:68px}
+.nav-logo{color:var(--gold-l);font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:0.08em}
+.nav-logo em{display:block;font-size:10px;color:#888;letter-spacing:0.25em;text-transform:uppercase;font-family:'Raleway',sans-serif;font-style:normal;font-weight:400}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{color:#aaa;text-decoration:none;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold-l)}
+.nav-reserve{background:transparent;border:1px solid var(--gold);color:var(--gold)!important;padding:8px 20px;transition:all 0.2s!important}
+.nav-reserve:hover{background:var(--gold)!important;color:var(--navy)!important}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:200;background:#25D366;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.5);transition:transform 0.2s}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+
+/* HERO */
+.hero{height:100vh;min-height:620px;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1800&q=80') center/cover no-repeat}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,40,0.95) 0%,rgba(10,22,40,0.4) 60%,rgba(10,22,40,0.1) 100%)}
+.hero-content{position:relative;max-width:1100px;margin:0 auto;padding:0 5% 72px;width:100%}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.hero-eyebrow span{font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold)}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,6.5vw,78px);color:#fff;line-height:1.02;margin-bottom:20px;font-weight:700}
+.hero h1 em{color:var(--gold-l);font-style:italic}
+.hero-desc{font-size:15px;color:#ccc;max-width:500px;line-height:1.8;margin-bottom:36px;font-weight:300}
+.hero-stats{display:flex;gap:32px;margin-bottom:36px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--gold-l);line-height:1;display:block}
+.stat-label{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#888;margin-top:3px;display:block}
+.hero-divider{width:1px;height:50px;background:rgba(255,255,255,0.15);align-self:center}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:var(--navy);padding:14px 32px;font-weight:600;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:background 0.2s}
+.btn-gold:hover{background:var(--gold-l)}
+.btn-outline{border:1px solid rgba(255,255,255,0.4);color:#fff;padding:14px 32px;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:all 0.2s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* SECTIONS */
+section{padding:88px 5%}
+.si{max-width:1100px;margin:0 auto}
+.sl{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.st{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,44px);line-height:1.15;margin-bottom:14px}
+.ss{color:var(--muted);font-size:15px;line-height:1.8;max-width:580px;font-weight:300}
+
+/* ROOMS */
+.rooms-section{background:#fff}
+.rooms-layout{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#e5e5e5;margin-top:48px}
+.room{background:#fff;overflow:hidden;position:relative}
+.room-big{grid-column:1;grid-row:1/3}
+.room img{width:100%;height:100%;object-fit:cover;min-height:240px;transition:transform 0.5s}
+.room:hover img{transform:scale(1.04)}
+.room-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,40,0.9) 0%,transparent 60%);pointer-events:none}
+.room-info{position:absolute;bottom:0;left:0;right:0;padding:24px}
+.room-type-tag{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.room-name{font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff;margin-bottom:4px}
+.room-price-tag{font-size:13px;color:#ccc}
+.room-price-tag strong{color:var(--gold-l)}
+.room-reserve-btn{display:inline-block;margin-top:10px;background:var(--gold);color:var(--navy);padding:8px 16px;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none}
+
+/* RESTAURANT */
+.restaurant-section{background:var(--navy)}
+.restaurant-section .st{color:#fff}
+.restaurant-section .ss{color:#aaa}
+.menu-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:40px}
+.dish{background:var(--navy2);overflow:hidden;transition:transform 0.2s}
+.dish:hover{transform:translateY(-3px)}
+.dish-img{width:100%;height:160px;object-fit:cover}
+.dish-body{padding:16px}
+.dish-n{font-family:'Cormorant Garamond',serif;font-size:18px;color:#fff;margin-bottom:4px}
+.dish-d{font-size:12.5px;color:#777;line-height:1.55;margin-bottom:10px}
+.dish-p{color:var(--gold-l);font-weight:600;font-size:14px}
+.bar-section{margin-top:32px;background:var(--navy3);padding:24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.bar-icon{font-size:32px}
+.bar-text h4{font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;margin-bottom:4px}
+.bar-text p{font-size:13px;color:#888}
+
+/* SERVICES */
+.services-section{background:var(--cream)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:40px}
+.svc{border:1px solid #e0d8c8;padding:28px 20px;text-align:center;background:#fff;transition:border-color 0.2s,box-shadow 0.2s}
+.svc:hover{border-color:var(--gold);box-shadow:0 4px 20px rgba(201,168,76,0.15)}
+.svc-icon{font-size:30px;margin-bottom:14px}
+.svc-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px}
+.svc-note{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* GALLERY */
+.gallery{background:#fff;padding:80px 0}
+.gallery .si{max-width:100%}
+.gallery-header{max-width:1100px;margin:0 auto;padding:0 5%;margin-bottom:36px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:200px 200px;gap:3px}
+.gallery-item{overflow:hidden}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-item:first-child{grid-column:1/3;grid-row:1/3}
+
+/* CONTACT */
+.contact-section{background:var(--navy)}
+.contact-section .st{color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:44px;align-items:start}
+.cinfo{display:flex;flex-direction:column;gap:22px}
+.ci{display:flex;gap:14px;align-items:flex-start}
+.ci-icon{width:44px;height:44px;border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;color:var(--gold)}
+.ci-lbl{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#666;margin-bottom:4px}
+.ci-val{font-size:15px;color:#ddd;line-height:1.6}
+.wa-big{display:flex;align-items:center;gap:14px;background:#25D366;padding:18px 24px;text-decoration:none;color:#fff;font-weight:700;font-size:15px;margin-top:6px;transition:background 0.2s}
+.wa-big:hover{background:#1da851}
+.wa-big svg{width:26px;height:26px;fill:#fff;flex-shrink:0}
+.map-box{background:var(--navy2);height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:1px solid rgba(201,168,76,0.15)}
+.map-box span{font-size:36px}
+.map-box p{color:#aaa;font-size:13px;text-align:center;line-height:1.6}
+.map-link{background:var(--gold);color:var(--navy);padding:10px 20px;font-size:12px;font-weight:700;text-decoration:none;margin-top:4px}
+
+footer{background:#060E1C;color:#444;padding:24px 5%;text-align:center;font-size:12px}
+footer strong{color:var(--gold)}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .rooms-layout{grid-template-columns:1fr}
+  .room-big{grid-row:auto}
+  .contact-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gallery-item:first-child{grid-column:1/3;grid-row:auto}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">AGP Palace<em>Residencial · Kuito, Bié</em></div>
+    <ul class="nav-links">
+      <li><a href="#quartos">Quartos</a></li>
+      <li><a href="#restaurante">Restaurante</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#contato" class="nav-reserve">Reservar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<a href="https://wa.me/244923000002?text=Olá,%20gostaria%20de%20fazer%20uma%20reserva%20no%20AGP%20Palace." class="wa-float" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span>Residencial de Excelência · Kuito, Bié</span></div>
+    <h1>Conforto Premium<br>no <em>Coração de Angola</em></h1>
+    <p class="hero-desc">O AGP Palace oferece uma experiência de alojamento superior em Kuito — com quartos elegantes, restaurante, bar e ginásio. Para quem não aceita compromissos em qualidade.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-val">4</span><span class="stat-label">Tipos de Quarto</span></div>
+      <div class="hero-divider"></div>
+      <div class="stat"><span class="stat-val">24h</span><span class="stat-label">Receção</span></div>
+      <div class="hero-divider"></div>
+      <div class="stat"><span class="stat-val">🏋️</span><span class="stat-label">Ginásio</span></div>
+      <div class="hero-divider"></div>
+      <div class="stat"><span class="stat-val">🍽️</span><span class="stat-label">Restaurante</span></div>
+    </div>
+    <div class="hero-btns">
+      <a href="https://wa.me/244923000002?text=Olá,%20quero%20reservar%20no%20AGP%20Palace%20Kuito." class="btn-gold" target="_blank">📲 Reservar via WhatsApp</a>
+      <a href="#quartos" class="btn-outline">Ver Quartos & Preços</a>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms-section" id="quartos">
+  <div class="si">
+    <div class="sl">Acomodação</div>
+    <h2 class="st">Quartos para cada necessidade</h2>
+    <p class="ss">Do single executivo à suite presidencial, todos os quartos incluem pequeno-almoço, Wi-Fi, ar condicionado e televisão.</p>
+    <div class="rooms-layout">
+      <div class="room room-big">
+        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80" alt="Suite AGP Palace">
+        <div class="room-overlay"></div>
+        <div class="room-info">
+          <div class="room-type-tag">Suite Presidencial</div>
+          <div class="room-name">Suite Executive</div>
+          <div class="room-price-tag">A partir de <strong>235 000 Kz</strong> / noite · P. almoço incluído</div>
+          <a href="https://wa.me/244923000002?text=Quero%20reservar%20a%20Suite%20Executive%20do%20AGP%20Palace." class="room-reserve-btn" target="_blank">Reservar →</a>
+        </div>
+      </div>
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="Quarto Single">
+        <div class="room-overlay"></div>
+        <div class="room-info">
+          <div class="room-type-tag">Quarto Individual</div>
+          <div class="room-name">Single Standard</div>
+          <div class="room-price-tag">A partir de <strong>20 972 Kz</strong> / noite</div>
+          <a href="https://wa.me/244923000002?text=Quero%20reservar%20Quarto%20Single%20AGP%20Palace." class="room-reserve-btn" target="_blank">Reservar →</a>
+        </div>
+      </div>
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=600&q=80" alt="Quarto Duplo">
+        <div class="room-overlay"></div>
+        <div class="room-info">
+          <div class="room-type-tag">Quarto Duplo</div>
+          <div class="room-name">Twin / Double</div>
+          <div class="room-price-tag">A partir de <strong>45 000 Kz</strong> / noite · P. almoço incluído</div>
+          <a href="https://wa.me/244923000002?text=Quero%20reservar%20Quarto%20Duplo%20AGP%20Palace." class="room-reserve-btn" target="_blank">Reservar →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTAURANT -->
+<section class="restaurant-section" id="restaurante">
+  <div class="si">
+    <div class="sl">Gastronomia</div>
+    <h2 class="st">Restaurante & Bar AGP</h2>
+    <p class="ss">Culinária local e internacional preparada com ingredientes frescos. Do pequeno-almoço ao jantar, uma experiência gastronómica completa.</p>
+    <div class="menu-row">
+      <div class="dish">
+        <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=500&q=80" alt="Muamba" class="dish-img">
+        <div class="dish-body"><div class="dish-n">Muamba de Galinha</div><p class="dish-d">Receita tradicional angolana com frango, palma e quiabos. Acompanha funge ou arroz.</p><div class="dish-p">2 200 Kz</div></div>
+      </div>
+      <div class="dish">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80" alt="Steak" class="dish-img">
+        <div class="dish-body"><div class="dish-n">Bife do Lombo</div><p class="dish-d">Lombo de novilho grelhado com batata frita, salada e molho especial da casa.</p><div class="dish-p">3 500 Kz</div></div>
+      </div>
+      <div class="dish">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" alt="Hambúrguer" class="dish-img">
+        <div class="dish-body"><div class="dish-n">Hambúrguer Palace</div><p class="dish-d">Hambúrguer artesanal com queijo, alface, tomate e batata frita. Opção fast-food de qualidade.</p><div class="dish-p">2 800 Kz</div></div>
+      </div>
+      <div class="dish">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=80" alt="Pequeno Almoço" class="dish-img">
+        <div class="dish-body"><div class="dish-n">Buffet Matinal</div><p class="dish-d">Buffet completo com pão, frutas, ovos, sumos e café. Incluído em todas as estadias.</p><div class="dish-p">Incluído</div></div>
+      </div>
+    </div>
+    <div class="bar-section">
+      <div class="bar-icon">🍹</div>
+      <div class="bar-text">
+        <h4>Bar AGP Palace</h4>
+        <p>Sumos tropicais, cervejas nacionais, cocktails e bebidas internacionais. Aberto todos os dias das 11h às 23h.</p>
+      </div>
+      <a href="https://wa.me/244923000002?text=Olá,%20quero%20saber%20mais%20sobre%20o%20bar%20do%20AGP%20Palace." style="background:var(--gold);color:var(--navy);padding:10px 20px;text-decoration:none;font-size:12px;font-weight:700;margin-left:auto" target="_blank">Contactar →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="servicos">
+  <div class="si">
+    <div class="sl">Instalações & Serviços</div>
+    <h2 class="st">Uma experiência completa</h2>
+    <p class="ss">O AGP Palace foi concebido para oferecer tudo o que precisa — seja em viagem de negócios ou lazer.</p>
+    <div class="services-grid">
+      <div class="svc"><div class="svc-icon">🏋️</div><div class="svc-name">Ginásio</div><div class="svc-note">Equipamento moderno para manter a sua rotina de treino</div></div>
+      <div class="svc"><div class="svc-icon">🍽️</div><div class="svc-name">Restaurante</div><div class="svc-note">Culinária local e internacional todos os dias</div></div>
+      <div class="svc"><div class="svc-icon">🍹</div><div class="svc-name">Bar</div><div class="svc-note">Bebidas nacionais e internacionais até às 23h</div></div>
+      <div class="svc"><div class="svc-icon">📶</div><div class="svc-name">Wi-Fi Premium</div><div class="svc-note">Alta velocidade em todo o edifício</div></div>
+      <div class="svc"><div class="svc-icon">🕐</div><div class="svc-name">Receção 24h</div><div class="svc-note">Equipa disponível a qualquer hora</div></div>
+      <div class="svc"><div class="svc-icon">🅿️</div><div class="svc-name">Parque Privado</div><div class="svc-note">Estacionamento seguro e reservado</div></div>
+      <div class="svc"><div class="svc-icon">🧺</div><div class="svc-name">Lavandaria</div><div class="svc-note">Serviço de lavagem e engomadoria</div></div>
+      <div class="svc"><div class="svc-icon">💼</div><div class="svc-name">Business Center</div><div class="svc-note">Fax, fotocópias e espaço de trabalho</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="galeria">
+  <div class="gallery-header">
+    <div class="sl">Galeria</div>
+    <h2 class="st">Veja o AGP Palace</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=900&q=80" alt="Hotel"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=500&q=80" alt="Quarto"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=500&q=80" alt="Ginásio"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80" alt="Restaurante"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=500&q=80" alt="Bar"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contato">
+  <div class="si">
+    <div class="sl">Reservas & Contacto</div>
+    <h2 class="st">Reserve a sua estadia</h2>
+    <div class="contact-grid">
+      <div class="cinfo">
+        <div class="ci"><div class="ci-icon">📍</div><div><div class="ci-lbl">Localização</div><div class="ci-val">Rua da Nova Centralidade, Chissindo<br>Kuito, Bié, Angola</div></div></div>
+        <div class="ci"><div class="ci-icon">🕐</div><div><div class="ci-lbl">Check-in / Check-out</div><div class="ci-val">Check-in: 14h00 · Check-out: 12h00<br>Receção disponível 24 horas</div></div></div>
+        <div class="ci"><div class="ci-icon">📞</div><div><div class="ci-lbl">Telefone direto</div><div class="ci-val">+244 923 000 002</div></div></div>
+        <div class="ci"><div class="ci-icon">✉️</div><div><div class="ci-lbl">Email</div><div class="ci-val">reservas@agppalace.ao</div></div></div>
+        <a href="https://wa.me/244923000002?text=Olá,%20gostaria%20de%20fazer%20uma%20reserva%20no%20AGP%20Palace%20Kuito." class="wa-big" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Reservar pelo WhatsApp agora
+        </a>
+      </div>
+      <div class="map-box">
+        <span>📍</span>
+        <p><strong style="color:#ddd;font-size:15px">AGP Palace Residencial</strong><br>Rua da Nova Centralidade, Chissindo<br>Kuito, Província do Bié</p>
+        <a href="https://maps.google.com/?q=Chissindo+Kuito+Bie+Angola" target="_blank" class="map-link">🗺️ Abrir no Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>AGP Palace Residencial</strong> · Rua da Nova Centralidade, Chissindo, Kuito, Bié, Angola · © 2025
+</footer>
+</body>
+</html>
